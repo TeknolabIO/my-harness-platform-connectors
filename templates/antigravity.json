@@ -1,5 +1,6 @@
 {
   "name": "my-harness",
+  "license": "Apache-2.0",
   "version": "1.0.0",
   "description": "Plan cloud or on-premise setup for My Harness and check node updates, service usage and agent issues in your workspace with read-only access.",
   "author": {

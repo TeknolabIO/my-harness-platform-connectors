@@ -60,6 +60,34 @@ class Bundles(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build(output, "staging.my-harness.ai", staging)
 
+    def test_declarative_packages(self):
+        origin = "https://mcp.my-harness.ai"
+        for host in ("claude", "chatgpt", "codex", "muse", "grok", "grok-tui", "antigravity"):
+            folder = Path(host)
+            with self.subTest(host=host):
+                configs = [p for p in folder.rglob("*mcp*.json")]
+                self.assertEqual(len(configs), 1)
+                servers = json.loads(configs[0].read_text())["mcpServers"]
+                expected = {"url": origin + "/setup"}
+                if host == "antigravity":
+                    expected = {"serverUrl": origin + "/setup"}
+                elif host != "codex":
+                    expected["type"] = "http" if host in ("claude", "grok-tui") else "streamable-http"
+                if host in ("chatgpt", "codex"):
+                    expected["extensions"] = {"com.openai": {"auth": {
+                        "type": "oauth", "client": {"mode": "dcr"},
+                        "authorizationUrl": origin + "/oauth/authorize",
+                        "tokenUrl": origin + "/oauth/token",
+                        "registrationUrl": origin + "/register",
+                    }}}
+                self.assertEqual(servers, {"my-harness": expected})
+                manifests = list(folder.rglob("plugin.json"))
+                self.assertEqual(len(manifests), 2 if host == "grok" else 1)
+                for path in manifests:
+                    plugin = json.loads(path.read_text())
+                    self.assertFalse({"hooks", "skills", "scripts", "commands", "agents"} & plugin.keys())
+                    self.assertEqual(plugin.get("mcpServers"), "./.mcp.json" if host == "codex" else None)
+
     def test_committed_packages(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp)
@@ -77,6 +105,8 @@ class Bundles(unittest.TestCase):
                     self.assertIn(field, readme)
                 for path in folder.rglob("plugin.json"):
                     manifest = json.loads(path.read_text())
+                    self.assertEqual(manifest["license"], "Apache-2.0")
+                    self.assertEqual((folder / "LICENSE").read_bytes(), Path("LICENSE").read_bytes())
                     interface = manifest.get("extensions", {}).get("com.openai", {}).get("interface", {})
                     logo = manifest.get("logo") or manifest.get("interface", interface).get("logo")
                     if package == "claude":
