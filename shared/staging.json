@@ -1,0 +1,6 @@
+{
+  "issuer": "https://mcp.staging.my-harness.ai",
+  "authorization_endpoint": "https://mcp.staging.my-harness.ai/oauth/authorize",
+  "token_endpoint": "https://mcp.staging.my-harness.ai/oauth/token",
+  "registration_endpoint": "https://mcp.staging.my-harness.ai/register"
+}
