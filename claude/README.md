@@ -20,6 +20,15 @@ OAuth uses dynamic client registration and PKCE. The `openid` scope identifies
 your signed-in account. The `myharness/state.read` scope permits workspace
 reads. No API key, client secret, shell access or write permission is required.
 
-Licensed under the TeknolabIO Proprietary Software License. See [LICENSE](LICENSE).
+Licensed under Apache-2.0. See [LICENSE](LICENSE).
+
+## Privacy Policy
+
+My Harness processes your account and workspace identifiers, the tool name and its filters
+over HTTPS. Your assistant receives the requested guidance or workspace results, which may
+include sign-in status and issue titles. We do not request chat history, retain tool payloads
+or use them for training or advertising. The assistant controls its own copies. Account data
+is kept while the account exists. Disconnect in the host and request deletion or report
+security issues at hi@my-harness.ai. See the [full policy](https://my-harness.ai/privacy/).
 
 After adding the TeknolabIO marketplace, run `/plugin install my-harness@teknolabio`.

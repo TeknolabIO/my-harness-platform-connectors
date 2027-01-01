@@ -5,9 +5,7 @@ Connect your My Harness account using automatic OAuth at `https://mcp.my-harness
 (Streamable HTTP). Approve `openid` for identity and `myharness/state.read` for
 read-only workspace access. Never paste credentials into chat.
 
-This public repository contains production packages for v1. Service availability,
-licensing and directory review are pending. The [proprietary license](LICENSE)
-does not grant open-source redistribution rights.
+This public repository contains production packages for v1. The [Apache-2.0 license](LICENSE) covers the connectors. The hosted product retains its own terms. See the [compliance matrix](docs/compliance.md) for release gates.
 
 ## Install from a checkout
 
@@ -29,6 +27,7 @@ directory. The two JSON fixtures model expected endpoints for offline tests.
 Only production builds can refresh tracked files. ZIPs stay in the output directory.
 
 ```sh
+python3 check_live.py staging
 work=$(mktemp -d)
 python3 build.py shared/production.json "$work/production" --site my-harness.ai --sync
 python3 build.py shared/staging.json "$work/staging"
@@ -49,6 +48,7 @@ and copy it to `templates/plugin-index.json` before syncing.
 After v1 promotion, build from live discovery and compare with the checked-in packages.
 
 ```sh
+python3 check_live.py production
 work=$(mktemp -d)
 curl -fsS https://mcp.my-harness.ai/.well-known/oauth-authorization-server -o "$work/discovery.json"
 python3 build.py "$work/discovery.json" "$work/release" --site my-harness.ai --sync

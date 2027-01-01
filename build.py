@@ -67,7 +67,7 @@ def build(output, site, metadata):
             # Keep the TUI dotfile out of the portable Agents Window package.
             tui = output / "grok-tui"
             native = {k: v for k, v in manifest.items() if k not in ("$schema", "extensions")}
-            native.update(logo="./logo.png", license="LicenseRef-TeknolabIO-Proprietary")
+            native.update(logo="./logo.png")
             write(folder / ".cursor-plugin/plugin.json", native)
             write(tui / ".grok-plugin/plugin.json", native)
             write(tui / ".mcp.json", {"mcpServers": {NAME: {"type": "http", "url": server["url"]}}})
