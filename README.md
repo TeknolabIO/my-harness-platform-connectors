@@ -5,7 +5,7 @@ Connect your My Harness account using automatic OAuth at `https://mcp.my-harness
 (Streamable HTTP). Approve `openid` for identity and `myharness/state.read` for
 read-only workspace access. Never paste credentials into chat.
 
-This public repository contains production packages for v1. The [Apache-2.0 license](LICENSE) covers the connectors. The hosted product retains its own terms. See the [compliance matrix](docs/compliance.md) for release gates.
+This public repository contains production packages for v1. The [Apache-2.0 license](LICENSE) covers the connectors except the [MIT-licensed Cursor submission](cursor-plugins/third_party/my-harness/LICENSE). The hosted product retains its own terms. See the [compliance matrix](docs/compliance.md) for release gates.
 
 ## Install from a checkout
 

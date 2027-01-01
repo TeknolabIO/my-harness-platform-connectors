@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "my-harness": {
+      "type": "http",
+      "url": "https://mcp.my-harness.ai/setup",
+      "placement": "server"
+    }
+  }
+}

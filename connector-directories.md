@@ -52,3 +52,53 @@ See the [platform checklists](README.md).
 - [x] Validate Muse Code and install from the marketplace inside muse/.
 - [x] Validate Antigravity in strict mode and install the single server.
 - [ ] Complete authenticated client tests, including Grok Build, and portal-only scans.
+
+## Cursor third-party submission
+
+**Wait for v1 production and owner approval before either submission.** Use the [hosted package](cursor-plugins/third_party/my-harness/) for Grok Bot Connect apps and the Grok Build marketplace. Only this folder is MIT, matching [Cursor's examples](https://github.com/cursor/plugins/tree/main/third_party/plaud). The root marketplace and separate [Build and TUI packages](docs/grok.md) remain Apache-2.0.
+
+- [ ] Confirm publisher rights to distribute the logo and folder under MIT. Check production discovery, exact approved OAuth callbacks, sign-in and reconnect in Build and Bot (desktop and mobile). List tools and call `setup_schema` with a review account. Verify a workspace read with the read grant.
+- [ ] Check [upstream main](https://github.com/cursor/plugins) for an existing listing and changes to the [auto-merge rules](https://github.com/cursor/plugins#auto-merging-new-third-party-plugins). Review any changes to scripts, schemas, workflow and dependencies before refreshing the validation pin. Never run unreviewed upstream revisions in self-hosted CI.
+- [ ] From the connectors root with Node 24, npm, Python 3 and Git, run the following after approval. The validator fetches the reviewed revision into a temporary clone and exports a binary patch only on success. It inserts the [entry](cursor-plugins/marketplace-entry.json) and [row](cursor-plugins/README-row.md) without rewriting existing entries.
+
+```sh
+set -e
+work=$(mktemp -d)
+./cursor-plugins/validate.sh "$work/my-harness.patch"
+gh repo fork cursor/plugins --org TeknolabIO --clone=false
+git clone git@github.com:TeknolabIO/plugins.git "$work/plugins"
+cd "$work/plugins"
+git remote add upstream https://github.com/cursor/plugins.git
+git fetch upstream main
+git switch -c feat/my-harness upstream/main
+git apply --index "$work/my-harness.patch"
+git diff --cached --check
+git diff --cached --stat
+git commit -m "feat(third_party): add my-harness plugin"
+node scripts/check-new-plugin-pr.mjs upstream/main HEAD
+gitleaks git --redact --log-opts="upstream/main..HEAD" .
+git push -u origin feat/my-harness
+```
+
+- [ ] Confirm exactly six new files under `third_party/my-harness/`, one entry in `.cursor-plugin/marketplace.json` and one matching root README row. Keep scripts, skills, hooks and local commands out of this diff. Open a non-draft PR from `TeknolabIO:feat/my-harness` to `cursor/plugins:main` titled **feat(third_party): add my-harness plugin**. Use this body after confirming the results, following [#1614](https://github.com/cursor/plugins/pull/1614).
+
+```markdown
+## Summary
+Add My Harness for deployment planning and read-only workspace queries.
+
+## Details
+| Plugin | Slug | MCP Server URL |
+| --- | --- | --- |
+| My Harness | my-harness | https://mcp.my-harness.ai/setup |
+
+Hosted Streamable HTTP with server placement and OAuth (DCR and PKCE).
+A My Harness account is required. No static credentials or local commands.
+
+## Testing
+- Validated plugin and marketplace schemas, upstream tests and generated trees.
+- Passed the single-plugin diff check. The README and marketplace descriptions match.
+- Verified production OAuth, tools/list and a read-only setup_schema call.
+```
+
+- [ ] Monitor **Validate plugins** and the latest trusted `plugin-review/tests` status on the current head. Only the upstream bot posts the review result after connecting, listing tools and making a read-only call. Each push needs a fresh scan and review. If closed, check main and batch PRs such as [#1603](https://github.com/cursor/plugins/pull/1603) before resubmitting. Verify both live catalogs after inclusion.
+- [ ] In parallel after approval, MyHarness-CEO applies at [Cursor Marketplace publish](https://cursor.com/marketplace/publish) under the publisher account. Use the shared listing fields, public [connector repository](https://github.com/TeknolabIO/my-harness-platform-connectors), hosted plugin path, Integrations category and PR link where applicable. Record both outcomes on [#582](https://github.com/TeknolabIO/my-harness/issues/582).
