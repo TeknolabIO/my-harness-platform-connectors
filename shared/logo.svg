@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="1024" height="1024">
+  <title>My Harness</title>
+  <defs>
+    <linearGradient id="brand" x2="100%" y2="30%">
+      <stop stop-color="#8bd6ff"/>
+      <stop offset="1" stop-color="#b397ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" fill="#090c14"/>
+  <path fill="url(#brand)" d="M110 68H210L178 193H328L360 68H460L372 412H272L304 289H154L122 412H22Z"/>
+</svg>

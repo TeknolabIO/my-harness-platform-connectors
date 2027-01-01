@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "plugins": {
+    "my-harness": {
+      "components": {
+        "mcpServers": [
+          {
+            "name": "my-harness",
+            "description": "http"
+          }
+        ]
+      }
+    }
+  }
+}
