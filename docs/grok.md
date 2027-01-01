@@ -2,6 +2,8 @@
 
 Use the [shared listing and test account](../connector-directories.md). For staging, use `https://mcp.staging.my-harness.ai/setup`.
 
+For the shared hosted listing, follow the [Cursor third-party submission checklist](../connector-directories.md#cursor-third-party-submission). Only the upstream plugin folder uses MIT. The local Build and TUI packages below remain Apache-2.0.
+
 ## Build packages
 
 - [x] Validate the [Agents Window](https://docs.grok.com/build/agents-window/plugins) catalog and native manifest with Cursor's validator. The [manifest reference](https://docs.grok.com/build/agents-window/reference/plugins) covers both formats. The portable manifest uses a logo extension because the base schema rejects a top-level logo. Cursor reads the native relative logo. Both use one mcp.json.

@@ -1,0 +1,5 @@
+{
+  "name": "my-harness",
+  "source": "third_party/my-harness",
+  "description": "Plan a My Harness deployment and check node updates, service usage and agent issues in your workspace."
+}

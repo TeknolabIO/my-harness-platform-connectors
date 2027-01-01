@@ -19,6 +19,8 @@ jobs:
         with:
           node-version: '24'
       - run: ./validate.sh
+      - name: Validate Cursor third-party submission
+        run: ./cursor-plugins/validate.sh
       - name: Check public documentation and OAuth
         env:
           SITE_STAGE: ${{ vars.CONNECTOR_SITE_STAGE || 'staging' }}

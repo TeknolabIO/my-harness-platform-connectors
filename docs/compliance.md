@@ -1,6 +1,6 @@
 # Directory compliance · v1 · 1 January 2027
 
-Scope is the public My Harness packages and their **directory OAuth client on /setup**. Operator sessions, managed keys, the local CLI and other services are outside these grants. The connector repository uses Apache-2.0. The product license is unchanged.
+Scope is the public My Harness packages and their **directory OAuth client on /setup**. Operator sessions, managed keys, the local CLI and other services are outside these grants. The connector repository uses Apache-2.0 except for the [MIT Cursor submission](../cursor-plugins/third_party/my-harness/LICENSE). The product license is unchanged.
 
 **Met** means implemented with the evidence shown. **Staging** means a public check against staging. **Prepared** means materials exist and a live exercise is outstanding. **Owner** requires provider access, organizational evidence or an authorized decision. **Release** requires v1 infrastructure or a release revision. None denotes provider approval. Shared rows apply independently to all five families.
 
