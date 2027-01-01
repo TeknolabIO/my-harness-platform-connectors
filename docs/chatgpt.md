@@ -19,5 +19,5 @@ Use the [shared listing and test account](../connector-directories.md). For stag
 
 ## Codex compatibility
 
-- [ ] Follow [OpenAI packaging](https://developers.openai.com/codex/plugins/build). For local Codex builds that ignore portable MCP declarations, add `chatgpt-marketplace/` with `codex plugin marketplace add`, run `codex plugin add my-harness@teknolabio`, then `codex mcp list --json`. Confirm OAuth and run the review prompts in Codex and ChatGPT.
-- [ ] Keep the local `.agents/plugins/marketplace.json`, `.codex-plugin/plugin.json` and `.mcp.json` fallback separate from the portable ZIP. OpenAI documents a per-server auth extension that the generic Agent Plugins 1.0.0 schema excludes. CI checks the base fields and OAuth separately. The portal validates the complete ZIP and scans the remote tools.
+- [ ] Follow [OpenAI packaging](https://developers.openai.com/codex/plugins/build). For local Codex builds that ignore portable MCP declarations, run `codex plugin marketplace add /tmp/mh-bundles`, run `codex plugin add my-harness@teknolabio`, then `codex mcp list --json`. Confirm OAuth and run the review prompts in Codex and ChatGPT.
+- [x] Keep the local `.agents/plugins/marketplace.json`, `.codex-plugin/plugin.json` and `.mcp.json` fallback separate from the portable ZIP. OpenAI documents a per-server auth extension that the generic Agent Plugins 1.0.0 schema excludes. CI checks the base fields and OAuth separately. The portal validates the complete ZIP and scans the remote tools.
