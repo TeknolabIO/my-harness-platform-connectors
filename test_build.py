@@ -34,7 +34,7 @@ class Bundles(unittest.TestCase):
                             "registrationUrl": metadata["registration_endpoint"],
                             "tokenUrl": metadata["token_endpoint"],
                         })
-                        local = root / "chatgpt-marketplace/plugins/my-harness"
+                        local = root / "codex"
                         compat = json.loads((local / ".mcp.json").read_text())
                         self.assertEqual(compat["mcpServers"]["my-harness"], {
                             "url": origin + "/setup", "extensions": server["extensions"]
@@ -59,3 +59,26 @@ class Bundles(unittest.TestCase):
                 self.assertNotIn("staging.", path.read_text())
             with self.assertRaises(ValueError):
                 build(output, "staging.my-harness.ai", staging)
+
+    def test_committed_packages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            build(output, "my-harness.ai", json.loads(Path("shared/production.json").read_text()))
+            for path in output.rglob("*"):
+                if path.is_file() and path.suffix != ".zip":
+                    relative = path.relative_to(output)
+                    self.assertEqual(relative.read_bytes(), path.read_bytes(), str(relative))
+            for package in ("claude", "chatgpt", "codex", "muse", "grok", "grok-tui", "antigravity"):
+                folder = Path(package)
+                self.assertEqual({p.relative_to(folder) for p in folder.rglob("*") if p.is_file()},
+                                 {p.relative_to(output / folder) for p in (output / folder).rglob("*") if p.is_file()})
+                readme = (folder / "README.md").read_text()
+                for field in ("https://mcp.my-harness.ai/setup", "openid", "myharness/state.read"):
+                    self.assertIn(field, readme)
+                for path in folder.rglob("plugin.json"):
+                    manifest = json.loads(path.read_text())
+                    interface = manifest.get("extensions", {}).get("com.openai", {}).get("interface", {})
+                    logo = manifest.get("logo") or manifest.get("interface", interface).get("logo")
+                    if package == "claude":
+                        logo = ".claude-plugin/icon.png"
+                    self.assertEqual((folder / logo).read_bytes(), Path("shared/logo.png").read_bytes())

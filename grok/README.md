@@ -1,7 +1,23 @@
-# Grok Build and Grok Bot
+# My Harness
 
-Use the [shared listing and test account](../connector-directories.md). For staging, use `https://mcp.staging.my-harness.ai/setup`.
+Plan cloud or on-premise setup and inspect your agent fleet. Requires a My Harness account.
+Enable the plugin and choose Connect. Sign in to My Harness, check the account and approve
+the requested read access. Ask “Which deployment targets does My Harness support?” or
+“Show my node update status.” Setup guidance runs no commands. Workspace reads require
+`myharness/state.read`. Never paste credentials into chat.
 
-- [ ] [Agents Window](https://docs.grok.com/build/agents-window/plugins) uses the portable `grok/` root plugin.json and mcp.json. For the [TUI catalog](https://github.com/xai-org/plugin-marketplace) prepare only external_plugins/my-harness and its .mcp.json, README, LICENSE and icon. Merge the generated .grok-plugin/marketplace.json **entry** into the catalog in a future authorized marketplace PR. Fields are name, source `./external_plugins/my-harness`, description, category development, homepage and version. In a separate checkout of the upstream marketplace regenerate with `python3 scripts/generate-plugin-index.py`, then run it with `--check` and run `python3 scripts/validate-catalog.py`. Never replace the upstream catalog with our single-entry fixture. Obtain redistribution rights before any PR.
-- [ ] Test the portable package under `~/.cursor/plugins/local/my-harness` in an isolated profile. Agents Window requires open source and manual review through the Marketplace publish link in its plugin guide. The inherited license blocks this route pending owner action.
-- [ ] Test [Build callbacks](https://docs.grok.com/build/agents-window/mcp) `https://www.cursor.com/agents/mcp/oauth/callback` and `http://localhost:8787/callback`. For [Grok Bot](https://docs.grok.com/grok-bot/mcp) use [Connectors](https://grok.com/connectors) → New Connector → Custom, shared name, URL and OAuth DCR. In [Bot](https://docs.grok.com/grok-bot/how-grok-bot-works), ask it to connect the My Harness MCP server if missing from its catalog. Confirm the actual bot redirect, connect and run setup_schema. [Custom flow](https://docs.grok.com/grok/connectors). No separate public bot submission form verified.
+For manual setup choose Streamable HTTP, https://mcp.my-harness.ai/setup and automatic OAuth.
+Remove the connector in the host to disconnect. If login fails, check that the callback
+is supported and retry with the intended account. Contact hi@my-harness.ai with the
+platform and error code only.
+
+[Documentation](https://my-harness.ai/developers/#connectors) · [Privacy](https://my-harness.ai/privacy/) · [Terms](https://my-harness.ai/terms/)
+
+For setup, ask for a plan and review the steps before acting. To check your fleet,
+ask for recent agent issues. If no nodes appear, verify your workspace and read grant.
+
+OAuth uses dynamic client registration and PKCE. The `openid` scope identifies
+your signed-in account. The `myharness/state.read` scope permits workspace
+reads. No API key, client secret, shell access or write permission is required.
+
+Licensed under the TeknolabIO Proprietary Software License. See [LICENSE](LICENSE).

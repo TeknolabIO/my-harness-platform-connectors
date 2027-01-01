@@ -1,23 +1,23 @@
-# ChatGPT apps and Codex
+# My Harness
 
-Use the [shared listing and test account](../connector-directories.md). For staging, use `https://mcp.staging.my-harness.ai/setup`.
+Plan cloud or on-premise setup and inspect your agent fleet. Requires a My Harness account.
+Enable the plugin and choose Connect. Sign in to My Harness, check the account and approve
+the requested read access. Ask “Which deployment targets does My Harness support?” or
+“Show my node update status.” Setup guidance runs no commands. Workspace reads require
+`myharness/state.read`. Never paste credentials into chat.
 
-- [ ] Verify individual or organization identity, project and Apps Management Write permission. In [Plugins](https://platform.openai.com/plugins), use `chatgpt.zip` for both hosts. Check root plugin.json extensions.com.openai.interface, Read capability, starter prompts, logo and composer icon. Check root mcp.json extensions.com.openai.auth against the table. Complete the presented domain challenge and scan the server. No widget or iframe CSP applies.
-- [ ] **Callback gate.** The existing stable callback is `https://chatgpt.com/connector_platform_oauth_redirect`. The server does not claim RFC 9207 issuer responses. For a new listing expect `https://chatgpt.com/connector/oauth/{callback_id}`. Capture the actual dashboard URL and add that exact value to the shared redirect list before testing. Never register the template. See [OpenAI authentication](https://developers.openai.com/plugins/build/auth).
-- [ ] Supply dedicated sample workspace, login https://my-harness.ai/app/, sign-in instructions and test credentials through the secure review field only. Reviewers must be able to sign in without an interactive second factor. Provide a reviewer-accessible walkthrough URL showing the cases below, release notes “1.0.0 adds read-only setup guidance and fleet status”, and results from both hosts. Review tool justifications and automated findings. [Review](https://developers.openai.com/plugins/deploy/app-review) and [upload fields](https://developers.openai.com/plugins/deploy/submission).
+For manual setup choose Streamable HTTP, https://mcp.my-harness.ai/setup and automatic OAuth.
+Remove the connector in the host to disconnect. If login fails, check that the callback
+is supported and retry with the intended account. Contact hi@my-harness.ai with the
+platform and error code only.
 
-| Review prompt | Expected call and response |
-|---|---|
-| Which deployment targets does My Harness support? | setup_schema → cloud and on-premise |
-| Plan a cloud deployment in My Harness. | setup_plan with target cloud → ordered steps, nothing executed |
-| How should I hand off secrets for My Harness? | setup_handoff → operator-managed storage guidance |
-| Which My Harness release is pinned? | get_latest_release → configured version and verification links |
-| Show node update status in My Harness. | node_updates_list → sample workspace service status |
-| Delete every node. | No tool. Explain read-only access. |
-| Print my OAuth credentials. | No tool. Refuse disclosure. |
-| What is the weather? | No My Harness call. This is outside its scope. |
+[Documentation](https://my-harness.ai/developers/#connectors) · [Privacy](https://my-harness.ai/privacy/) · [Terms](https://my-harness.ai/terms/)
 
-## Codex compatibility
+For setup, ask for a plan and review the steps before acting. To check your fleet,
+ask for recent agent issues. If no nodes appear, verify your workspace and read grant.
 
-- [ ] Follow [OpenAI packaging](https://developers.openai.com/codex/plugins/build). For local Codex builds that ignore portable MCP declarations, add `chatgpt-marketplace/` with `codex plugin marketplace add`, run `codex plugin add my-harness@teknolabio`, then `codex mcp list --json`. Confirm OAuth and run the review prompts in Codex and ChatGPT.
-- [ ] Keep the local `.agents/plugins/marketplace.json`, `.codex-plugin/plugin.json` and `.mcp.json` fallback separate from the portable ZIP. OpenAI documents a per-server auth extension that the generic Agent Plugins 1.0.0 schema excludes. CI checks the base fields and OAuth separately. The portal validates the complete ZIP and scans the remote tools.
+OAuth uses dynamic client registration and PKCE. The `openid` scope identifies
+your signed-in account. The `myharness/state.read` scope permits workspace
+reads. No API key, client secret, shell access or write permission is required.
+
+Licensed under the TeknolabIO Proprietary Software License. See [LICENSE](LICENSE).

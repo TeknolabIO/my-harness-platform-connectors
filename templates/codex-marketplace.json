@@ -5,7 +5,7 @@
       "name": "my-harness",
       "source": {
         "source": "local",
-        "path": "./plugins/my-harness"
+        "path": "./codex"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -15,3 +15,9 @@ platform and error code only.
 
 For setup, ask for a plan and review the steps before acting. To check your fleet,
 ask for recent agent issues. If no nodes appear, verify your workspace and read grant.
+
+OAuth uses dynamic client registration and PKCE. The `openid` scope identifies
+your signed-in account. The `myharness/state.read` scope permits workspace
+reads. No API key, client secret, shell access or write permission is required.
+
+Licensed under the TeknolabIO Proprietary Software License. See [LICENSE](LICENSE).

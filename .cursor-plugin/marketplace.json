@@ -1,0 +1,13 @@
+{
+  "name": "teknolabio",
+  "owner": {
+    "name": "TeknolabIO"
+  },
+  "plugins": [
+    {
+      "name": "my-harness",
+      "description": "Plan My Harness setup and check node updates, usage and agent issues.",
+      "source": "grok"
+    }
+  ]
+}

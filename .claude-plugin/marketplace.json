@@ -3,7 +3,7 @@
   "plugins": [
     {
       "name": "my-harness",
-      "source": "./plugins/my-harness"
+      "source": "./claude"
     }
   ],
   "owner": {

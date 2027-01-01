@@ -1,44 +1,60 @@
 # My Harness platform connectors
 
-Private source for TeknolabIO's official marketplace plugins and directory
-listings. Community connectors that users submit to their My Harness accounts
-are outside this repository. [The service](https://github.com/TeknolabIO/my-harness)
-owns OAuth, the remote MCP endpoint, tool permissions and public policy pages.
+Ask “Which deployment targets does My Harness support?” or “Show my node update status.”
+Connect your My Harness account using automatic OAuth at `https://mcp.my-harness.ai/setup`
+(Streamable HTTP). Approve `openid` for identity and `myharness/state.read` for
+read-only workspace access. Never paste credentials into chat.
 
-Start with the [shared listing fields and review tests](connector-directories.md).
-Use each provider's checklist for both the coding client and the app.
+This public repository contains production packages for v1. Service availability,
+licensing and directory review are pending. The [proprietary license](LICENSE)
+does not grant open-source redistribution rights.
 
-| Platform | Generated package | App or bot |
+## Install from a checkout
+
+Use the repository root for the commands below. For staging, run them inside
+the generated staging directory instead. Install only one variant per client.
+
+| Platform | Package and local use | Review guide |
 |---|---|---|
-| [Claude](claude/README.md) | Claude Code marketplace and directory plugin | Remote connector for Claude.ai and Desktop |
-| [ChatGPT](chatgpt/README.md) | Portable directory ZIP and Codex compatibility marketplace | Shared ChatGPT and Codex listing |
-| [Grok](grok/README.md) | Build Agents Window package and separate TUI catalog | Custom connector |
-| [Muse](muse/README.md) | Muse Code local plugin | Muse Connector Platform intake |
-| [Antigravity](antigravity/README.md) | Native agy and App plugin | Check Remote Agents eligibility |
+| Claude Code | Run `/plugin marketplace add .` then `/plugin install my-harness@teknolabio`. The catalog points to [claude](claude/). | [Claude apps and Code](docs/claude.md) |
+| ChatGPT and Codex | [chatgpt](chatgpt/) is the portable ZIP root. For Codex compatibility run `codex plugin marketplace add "$PWD"` then `codex plugin add my-harness@teknolabio` to install [codex](codex/). | [OpenAI](docs/chatgpt.md) |
+| Grok Build | The Cursor marketplace loads [grok](grok/). Copy that directory to `~/.cursor/plugins/local/my-harness` in a test profile. The TUI catalog uses [grok-tui](grok-tui/). | [Grok Build and Bot](docs/grok.md) |
+| Muse Code | Run `muse plugins marketplace add teknolabio "$PWD/muse"` then `muse plugins install my-harness@teknolabio`. Use [muse](muse/) explicitly because root discovery selects Codex. | [Muse and bot](docs/muse.md) |
+| Antigravity | Run `agy plugin install "$PWD/antigravity"` and sign in from the [plugin](antigravity/) settings. | [Antigravity](docs/antigravity.md) |
 
-## Build and check
+## Build and verify
 
-Run from this directory. The fixture models staging discovery for offline
-tests. Use a fresh discovery response for an environment check.
+Edit `templates/`, `shared/` or `build.py`. Each build needs an empty output
+directory. The two JSON fixtures model expected endpoints for offline tests.
+Only production builds can refresh tracked files. ZIPs stay in the output directory.
 
 ```sh
-python3 build.py shared/staging.json dist
+work=$(mktemp -d)
+python3 build.py shared/production.json "$work/production" --site my-harness.ai --sync
+python3 build.py shared/staging.json "$work/staging"
 ./validate.sh
 ```
 
-The builder writes five ZIPs and their extracted roots, two local marketplace
-trees and Grok's catalog files. Only the files inside the selected artifact
-belong in a provider distribution. Source folders are templates. Checklists,
-the fixture and credentials do not belong in packages.
+CI compares the committed files byte for byte, validates both environments with
+Claude, Muse and agy, and installs those plugins and Codex into disposable profiles.
+It checks Cursor manifests, xAI catalogs and index, portable schemas and OpenAI
+auth fields. Use a self-hosted Mac with Python 3.10+, Node 24, npm, uv, jq, curl,
+shasum, Claude Code, Muse Code, agy and Codex CLI (or ChatGPT for Mac).
+Upstream scripts and schemas are checksum-pinned. After a TUI version or server
+change, regenerate the index with the pinned xAI scripts in a build directory
+and copy it to `templates/plugin-index.json` before syncing.
 
-CI uses only self-hosted macOS runners. Install Python 3.10+, uv, jq, curl,
-shasum, Claude Code, Muse Code, agy and Codex CLI (or the ChatGPT Mac app).
-Validation fails if a CLI is missing. It uses a temporary Codex profile,
-downloads checksum-pinned xAI tools and Agent Plugins schemas, and checks
-the generated catalog index. To refresh the index, run xAI's generator in
-a built catalog with its scripts directory and copy the result to
-`grok/plugin-index.json`. Review upstream changes before updating checksums.
+## Release gate
 
-Keep this repository private. Distribution requires owner approval of the
-artifact, rights, account and release endpoints. The inherited proprietary
-license does not grant public redistribution. CI never submits or publishes.
+After v1 promotion, build from live discovery and compare with the checked-in packages.
+
+```sh
+work=$(mktemp -d)
+curl -fsS https://mcp.my-harness.ai/.well-known/oauth-authorization-server -o "$work/discovery.json"
+python3 build.py "$work/discovery.json" "$work/release" --site my-harness.ai --sync
+git diff --exit-code
+./validate.sh
+```
+
+Stop on drift. Review the [shared listing and account tests](connector-directories.md)
+and the platform guides before any submission. CI never submits or publishes.

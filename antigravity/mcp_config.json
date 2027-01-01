@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "my-harness": {
+      "serverUrl": "https://mcp.my-harness.ai/setup"
+    }
+  }
+}

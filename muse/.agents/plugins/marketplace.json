@@ -1,0 +1,12 @@
+{
+  "name": "teknolabio",
+  "plugins": [
+    {
+      "name": "my-harness",
+      "source": {
+        "source": "local",
+        "path": "./"
+      }
+    }
+  ]
+}

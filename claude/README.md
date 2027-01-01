@@ -1,11 +1,25 @@
-# Claude apps and Claude Code
+# My Harness
 
-Use the [shared listing and test account](../connector-directories.md). For staging, use `https://mcp.staging.my-harness.ai/setup`.
+Plan cloud or on-premise setup and inspect your agent fleet. Requires a My Harness account.
+Enable the plugin and choose Connect. Sign in to My Harness, check the account and approve
+the requested read access. Ask “Which deployment targets does My Harness support?” or
+“Show my node update status.” Setup guidance runs no commands. Workspace reads require
+`myharness/state.read`. Never paste credentials into chat.
 
-- [ ] Paid account with directory rights. In [Manage](https://claude.ai/directory/manage), choose Submit new → MCP connector. Enter the fixed URL, required OAuth, automatic DCR and callback `https://claude.ai/api/mcp/auth_callback`. Sync tools and check titles and permissions.
-- [ ] Enter shared fields, permanent slug, 1–5 categories, company, primary contact, account requirement and read-only use cases. Upload the icon. No embedded UI, carousel or external-link permissions requested.
-- [ ] Declare first-party API, no sponsored content or health use case. Exercise every tool in Claude, confirm policy, API ownership, financial, media, injection, conversation data and documentation acknowledgements. Keep test credentials out of this portal.
-- [ ] Pair the remote listing with the separate Claude Code plugin directory containing .claude-plugin/plugin.json, icon.png under .claude-plugin, .mcp.json, README and LICENSE. Test install, connect and remove. [Anthropic submission guide](https://claude.com/docs/connectors/building/submission).
-- [ ] In a disposable profile, follow the [marketplace guide](https://code.claude.com/docs/en/plugin-marketplaces). Run `/plugin marketplace add /tmp/mh-bundles/claude-marketplace`, then `/plugin install my-harness@teknolabio`. Verify MCP connection and uninstall.
-- [ ] For [Desktop and web](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities), add the remote URL through Customize → Connectors → Add custom connector. Complete OAuth, test workspace reads and disconnect. No local MCPB is needed.
-- [ ] For [plugin submission](https://claude.com/docs/plugins/submit), use a separate approved GitHub distribution containing the built marketplace. Connect a GitHub account with push rights, select Plugin and supply repository, branch or tag and path `plugins/my-harness`. Validate, inspect permissions and choose an update method. Publication requires public source. Keep this packaging repository private.
+For manual setup choose Streamable HTTP, https://mcp.my-harness.ai/setup and automatic OAuth.
+Remove the connector in the host to disconnect. If login fails, check that the callback
+is supported and retry with the intended account. Contact hi@my-harness.ai with the
+platform and error code only.
+
+[Documentation](https://my-harness.ai/developers/#connectors) · [Privacy](https://my-harness.ai/privacy/) · [Terms](https://my-harness.ai/terms/)
+
+For setup, ask for a plan and review the steps before acting. To check your fleet,
+ask for recent agent issues. If no nodes appear, verify your workspace and read grant.
+
+OAuth uses dynamic client registration and PKCE. The `openid` scope identifies
+your signed-in account. The `myharness/state.read` scope permits workspace
+reads. No API key, client secret, shell access or write permission is required.
+
+Licensed under the TeknolabIO Proprietary Software License. See [LICENSE](LICENSE).
+
+After adding the TeknolabIO marketplace, run `/plugin install my-harness@teknolabio`.

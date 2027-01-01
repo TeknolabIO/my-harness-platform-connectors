@@ -35,10 +35,13 @@ def build(output, site, metadata):
     for platform in ("claude", "chatgpt", "grok", "muse", "antigravity"):
         folder = output / platform
         folder.mkdir(parents=True)
-        manifest = json.loads((ROOT / platform / "plugin.json").read_text().replace(
+        manifest = json.loads((ROOT / "templates" / (platform + ".json")).read_text().replace(
             "https://my-harness.ai/", web + "/"))
         server = {"type": "streamable-http", "url": origin + "/setup"}
         config = {"mcpServers": {NAME: server}}
+        if platform in ("grok", "muse"):
+            # The portable schema has no top-level logo property.
+            manifest["extensions"] = {"com.openai": {"interface": {"logo": "./logo.png"}}}
         if platform == "claude":
             (folder / ".claude-plugin").mkdir()
             (folder / ".claude-plugin/icon.png").write_bytes(logo)
@@ -61,17 +64,27 @@ def build(output, site, metadata):
             write(folder / "plugin.json", manifest)
             write(folder / "mcp.json", config)
         if platform == "grok":
-            # The TUI catalog discovers .mcp.json. Keep it separate from
-            # the Agents Window bundle to avoid duplicate servers.
-            write(output / ".grok-plugin/plugin-index.json",
-                  json.loads((ROOT / "grok/plugin-index.json").read_text()))
-            tui = output / "external_plugins" / NAME
+            # Keep the TUI dotfile out of the portable Agents Window package.
+            tui = output / "grok-tui"
+            native = {k: v for k, v in manifest.items() if k not in ("$schema", "extensions")}
+            native.update(logo="./logo.png", license="LicenseRef-TeknolabIO-Proprietary")
+            write(folder / ".cursor-plugin/plugin.json", native)
+            write(tui / ".grok-plugin/plugin.json", native)
             write(tui / ".mcp.json", {"mcpServers": {NAME: {"type": "http", "url": server["url"]}}})
-            write(output / ".grok-plugin/marketplace.json", {
-                "name": "teknolabio", "owner": {"name": "TeknolabIO"},
-                "plugins": [{"name": NAME, "source": "./external_plugins/" + NAME,
-                             "description": manifest["description"], "category": "development",
-                             "homepage": manifest["homepage"], "version": manifest["version"]}]
+            write(output / ".grok-plugin/plugin-index.json",
+                  json.loads((ROOT / "templates/plugin-index.json").read_text()))
+            for host, source in (("cursor", "grok"), ("grok", "./grok-tui")):
+                entry = dict(name=NAME, description=native["description"], source=source)
+                if host == "grok":
+                    entry.update(category="development", version=native["version"], homepage=native["homepage"])
+                write(output / f".{host}-plugin/marketplace.json", {
+                    "name": "teknolabio", "owner": {"name": "TeknolabIO"}, "plugins": [entry]
+                })
+        if platform == "muse":
+            # Muse otherwise discovers the Codex fallback and rejects HTTP.
+            write(folder / ".agents/plugins/marketplace.json", {
+                "name": "teknolabio",
+                "plugins": [{"name": NAME, "source": {"source": "local", "path": "./"}}]
             })
         (folder / "LICENSE").write_bytes((ROOT / "LICENSE").read_bytes())
         if platform != "claude":
@@ -81,16 +94,15 @@ def build(output, site, metadata):
             for asset in ("logo.png", "LICENSE", "README.md"):
                 (tui / asset).write_bytes((folder / asset).read_bytes())
         if platform in ("claude", "chatgpt"):
-            market = output / (platform + "-marketplace")
+            template = "claude" if platform == "claude" else "codex"
             index = ".claude-plugin" if platform == "claude" else ".agents/plugins"
-            write(market / index / "marketplace.json",
-                  json.loads((ROOT / platform / "marketplace.json").read_text()))
-            plugin = market / "plugins" / NAME
+            write(output / index / "marketplace.json",
+                  json.loads((ROOT / "templates" / (template + "-marketplace.json")).read_text()))
+            plugin = output / "codex"
             if platform == "claude":
                 with (folder / "README.md").open("a") as readme:
                     readme.write("\nAfter adding the TeknolabIO marketplace, run "
                                  "`/plugin install my-harness@teknolabio`.\n")
-                shutil.copytree(folder, plugin)
             else:
                 # Codex 0.180 alpha installs the portable manifest but ignores
                 # its MCP entry. Keep the documented fallback separate.
@@ -114,5 +126,14 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--site", choices=["staging.my-harness.ai", "my-harness.ai"],
                         default="staging.my-harness.ai")
+    parser.add_argument("--sync", action="store_true", help="Refresh committed production files")
     args = parser.parse_args()
+    if args.sync and args.site != "my-harness.ai":
+        parser.error("--sync requires production discovery")
     build(args.output, args.site, json.loads(args.discovery.read_text()))
+    if args.sync:
+        for path in args.output.rglob("*"):
+            if path.is_file() and path.suffix != ".zip":
+                target = ROOT / path.relative_to(args.output)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, target)

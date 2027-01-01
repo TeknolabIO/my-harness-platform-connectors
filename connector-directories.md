@@ -1,6 +1,6 @@
 # My Harness directory handoff (#582)
 
-**Staging only. No submissions.** MyHarness-CEO owns account access, browser review, visual QA and publication after the v1 release. Do not upload a staging ZIP, grant reviewers access to this private repository, or put credentials in a bundle, comment or video.
+**Test on staging. No submissions before v1 and owner approval.** MyHarness-CEO owns account access, browser review, visual QA and publication after the v1 release. Do not upload a staging ZIP, or put credentials in a bundle, comment or video.
 
 ## Shared listing fields
 
@@ -43,3 +43,12 @@ agy plugin validate /tmp/mh-bundles/antigravity --strict --json
 ```
 
 See the [platform checklists](README.md).
+
+## Local checks
+
+- [x] Validate Claude Code and install from the root marketplace in a disposable profile.
+- [x] Install the Codex fallback and verify the enabled MCP transport URL.
+- [x] Validate the Cursor marketplace, Agent Plugins base schemas and xAI index and catalog.
+- [x] Validate Muse Code and install from the marketplace inside muse/.
+- [x] Validate Antigravity in strict mode and install the single server.
+- [ ] Complete authenticated client tests, including Grok Build, and portal-only scans.

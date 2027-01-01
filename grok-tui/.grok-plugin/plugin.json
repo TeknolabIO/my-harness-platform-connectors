@@ -1,0 +1,12 @@
+{
+  "name": "my-harness",
+  "version": "1.0.0",
+  "description": "Plan My Harness setup and check node updates, usage and agent issues.",
+  "author": {
+    "name": "TeknolabIO",
+    "email": "hi@my-harness.ai"
+  },
+  "homepage": "https://my-harness.ai/developers/#connectors",
+  "logo": "./logo.png",
+  "license": "LicenseRef-TeknolabIO-Proprietary"
+}
