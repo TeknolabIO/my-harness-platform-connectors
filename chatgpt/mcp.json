@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "my-harness": {
+      "type": "streamable-http",
+      "url": "https://mcp.my-harness.ai/setup",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.my-harness.ai/oauth/authorize",
+            "tokenUrl": "https://mcp.my-harness.ai/oauth/token",
+            "registrationUrl": "https://mcp.my-harness.ai/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+}

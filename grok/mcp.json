@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "my-harness": {
+      "type": "streamable-http",
+      "url": "https://mcp.my-harness.ai/setup"
+    }
+  },
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "teknolabio",
+  "plugins": [
+    {
+      "name": "my-harness",
+      "source": "./claude"
+    }
+  ],
+  "owner": {
+    "name": "TeknolabIO"
+  },
+  "metadata": {
+    "description": "Official My Harness plugins from TeknolabIO."
+  }
+}

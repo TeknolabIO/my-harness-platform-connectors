@@ -1,0 +1,16 @@
+{
+  "name": "teknolabio",
+  "owner": {
+    "name": "TeknolabIO"
+  },
+  "plugins": [
+    {
+      "name": "my-harness",
+      "description": "Plan My Harness setup and check node updates, usage and agent issues.",
+      "source": "./grok-tui",
+      "category": "development",
+      "version": "1.0.0",
+      "homepage": "https://my-harness.ai/developers/#connectors"
+    }
+  ]
+}

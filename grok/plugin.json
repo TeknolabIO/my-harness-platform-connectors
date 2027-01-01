@@ -7,5 +7,12 @@
     "email": "hi@my-harness.ai"
   },
   "homepage": "https://my-harness.ai/developers/#connectors",
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "logo": "./logo.png"
+      }
+    }
+  }
 }
