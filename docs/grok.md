@@ -1,6 +1,6 @@
 # Grok Build and Grok Bot
 
-Use the [shared listing and test account](../connector-directories.md). For staging, use `https://mcp.staging.my-harness.ai/setup`.
+Use the [shared listing and test account](../connector-directories.md) and the [paste fields](submission.md#grok-build-grok-bot-and-cursor). For staging, use `https://mcp.staging.my-harness.ai/setup`.
 
 For the shared hosted listing, follow the [Cursor third-party submission checklist](../connector-directories.md#cursor-third-party-submission). Only the upstream plugin folder uses MIT. The local Build and TUI packages below remain Apache-2.0.
 

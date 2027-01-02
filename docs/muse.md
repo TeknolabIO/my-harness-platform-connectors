@@ -1,6 +1,6 @@
 # Meta Muse and Muse Code
 
-Use the [shared listing and test account](../connector-directories.md). For staging, use `https://mcp.staging.my-harness.ai/setup`.
+Use the [shared listing and test account](../connector-directories.md) and the [paste fields](submission.md#muse). For staging, use `https://mcp.staging.my-harness.ai/setup`. Muse Code has no public catalog; the bot listing uses the Muse Connector Platform.
 
 - [ ] [Muse Code](https://dev.meta.ai/docs/muse-code/extending) plus installed `muse plugins --help` and `muse mcp --help` establish local plugin and marketplace support. Install with `muse plugins install /tmp/mh-bundles/muse --scope project` in a trusted disposable project. Review the single HTTP capability, approve it and connect. Use the server name shown by `muse mcp list`. Check the loopback OAuth callback and run setup_schema.
 - [ ] For [Muse bot intake](https://platform.muse.ai/docs), use the [Muse Connector Platform](https://platform.muse.ai/) form. Enter My Harness, audience (fleet operators), account and regional restrictions. Demonstrate a complete read-only report combining node updates and agent issues in one conversation.

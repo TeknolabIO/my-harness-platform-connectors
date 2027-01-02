@@ -1,12 +1,16 @@
 {
   "name": "my-harness",
+  "displayName": "My Harness",
   "license": "Apache-2.0",
   "version": "1.0.0",
   "description": "Plan My Harness setup and check node updates, usage and agent issues.",
   "author": {
     "name": "TeknolabIO",
-    "email": "hi@my-harness.ai"
+    "email": "hi@my-harness.ai",
+    "url": "https://my-harness.ai/"
   },
   "privacyPolicyUrl": "https://my-harness.ai/privacy/",
-  "homepage": "https://my-harness.ai/developers/#connectors"
+  "homepage": "https://my-harness.ai/developers/#connectors",
+  "repository": "https://github.com/TeknolabIO/my-harness-platform-connectors",
+  "keywords": ["my-harness", "setup", "fleet", "node updates", "usage"]
 }

@@ -22,6 +22,4 @@ jobs:
       - name: Validate Cursor third-party submission
         run: ./cursor-plugins/validate.sh
       - name: Check public documentation and OAuth
-        env:
-          SITE_STAGE: ${{ vars.CONNECTOR_SITE_STAGE || 'staging' }}
-        run: python3 check_live.py "$SITE_STAGE"
+        run: python3 check_live.py

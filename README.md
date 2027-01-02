@@ -26,8 +26,12 @@ Edit `templates/`, `shared/` or `build.py`. Each build needs an empty output
 directory. The two JSON fixtures model expected endpoints for offline tests.
 Only production builds can refresh tracked files. ZIPs stay in the output directory.
 
+Live checks and the release rebuild read one file: `shared/environment.json`.
+Leave `"stage": "staging"` until production MCP and docs are live. Then change
+only that value to `"production"` and run the release command below.
+
 ```sh
-python3 check_live.py staging
+python3 check_live.py
 work=$(mktemp -d)
 python3 build.py shared/production.json "$work/production" --site my-harness.ai --sync
 python3 build.py shared/staging.json "$work/staging"
@@ -48,13 +52,13 @@ and copy it to `templates/plugin-index.json` before syncing.
 After v1 promotion, build from live discovery and compare with the checked-in packages.
 
 ```sh
-python3 check_live.py production
-work=$(mktemp -d)
-curl -fsS https://mcp.my-harness.ai/.well-known/oauth-authorization-server -o "$work/discovery.json"
-python3 build.py "$work/discovery.json" "$work/release" --site my-harness.ai --sync
-git diff --exit-code
+# Edit shared/environment.json so "stage" is "production".
+python3 check_live.py
+python3 release.py
 ./validate.sh
 ```
 
 Stop on drift. Review the [shared listing and account tests](connector-directories.md)
-and the platform guides before any submission. CI never submits or publishes.
+and the platform guides before any submission. Paste-ready portal fields are in
+[docs/submission.md](docs/submission.md). Acknowledgement text is in
+[docs/acknowledgements.md](docs/acknowledgements.md). CI never submits or publishes.

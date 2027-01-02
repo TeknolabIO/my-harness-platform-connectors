@@ -8,16 +8,19 @@
     "url": "https://my-harness.ai/"
   },
   "homepage": "https://my-harness.ai/developers/#connectors",
+  "repository": "https://github.com/TeknolabIO/my-harness-platform-connectors",
   "displayName": "My Harness",
   "logo": "logo.png",
   "suggestedPrompts": [
     "Which deployment targets does My Harness support?",
-    "Check node update status in My Harness."
+    "Plan a cloud deployment in My Harness.",
+    "Show node update status in My Harness."
   ],
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "keywords": [
-    "deployment",
-    "monitoring",
-    "fleet"
+    "my-harness",
+    "fleet",
+    "node-updates",
+    "setup"
   ]
 }

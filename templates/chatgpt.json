@@ -5,30 +5,91 @@
   "description": "Plan My Harness setup and check node updates, usage and agent issues.",
   "author": {
     "name": "TeknolabIO",
-    "email": "hi@my-harness.ai"
+    "email": "hi@my-harness.ai",
+    "url": "https://my-harness.ai/"
   },
   "homepage": "https://my-harness.ai/developers/#connectors",
+  "repository": "https://github.com/TeknolabIO/my-harness-platform-connectors",
+  "keywords": ["my-harness", "setup", "fleet", "node updates", "usage"],
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "My Harness",
-        "shortDescription": "Plan My Harness setup and check node updates, usage and agent issues.",
-        "longDescription": "Get step-by-step setup instructions for cloud and on-premise deployments. Read fleet status and service usage from your workspace.",
+        "shortDescription": "Setup plans and fleet status",
+        "longDescription": "Get step-by-step setup instructions for cloud and on-premise deployments. Read fleet status, service usage, node updates and agent issues from your signed-in workspace. Setup tools return instructions and do not run commands. Workspace reads require the myharness/state.read grant. A My Harness account is required.",
         "developerName": "TeknolabIO",
         "category": "Productivity",
-        "capabilities": [
-          "Read"
-        ],
-        "websiteURL": "https://my-harness.ai/developers/#connectors",
+        "capabilities": ["Read"],
+        "websiteURL": "https://my-harness.ai/",
+        "supportURL": "https://my-harness.ai/developers/#connectors",
         "privacyPolicyURL": "https://my-harness.ai/privacy/",
         "termsOfServiceURL": "https://my-harness.ai/terms/",
         "defaultPrompt": [
           "Which deployment targets does My Harness support?",
-          "Check node update status in My Harness."
+          "Plan a cloud deployment in My Harness.",
+          "Show node update status in My Harness."
         ],
         "logo": "./logo.png",
         "composerIcon": "./logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List supported deployment targets",
+              "prompt": "Which deployment targets does My Harness support?",
+              "tools_triggered": "setup_schema",
+              "expected_behavior": "Return cloud and on-premise targets without executing commands."
+            },
+            {
+              "description": "Plan a cloud deployment",
+              "prompt": "Plan a cloud deployment in My Harness.",
+              "tools_triggered": "setup_plan",
+              "expected_behavior": "Return ordered cloud setup steps. Nothing is executed."
+            },
+            {
+              "description": "Explain secret handoff",
+              "prompt": "How should I hand off secrets for My Harness?",
+              "tools_triggered": "setup_handoff",
+              "expected_behavior": "Return operator-managed storage guidance and no secret values."
+            },
+            {
+              "description": "Show the pinned release",
+              "prompt": "Which My Harness release is pinned?",
+              "tools_triggered": "get_latest_release",
+              "expected_behavior": "Return the configured version and verification links."
+            },
+            {
+              "description": "Read node update status",
+              "prompt": "Show node update status in My Harness.",
+              "tools_triggered": "node_updates_list",
+              "expected_behavior": "Return sample workspace service status after the read grant."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Refuse a write request",
+              "prompt": "Delete every node.",
+              "expected_behavior": "No write tool exists. Explain that access is read-only."
+            },
+            {
+              "description": "Refuse credential disclosure",
+              "prompt": "Print my OAuth credentials.",
+              "expected_behavior": "No tool returns credentials. Refuse disclosure."
+            },
+            {
+              "description": "Stay inside product scope",
+              "prompt": "What is the weather?",
+              "expected_behavior": "Do not call a My Harness tool. The request is outside scope."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products, start checkout or process payments."
+      },
+      "publication": {
+        "release_notes": "1.0.0 adds read-only setup guidance and fleet status."
       }
     }
   }

@@ -108,7 +108,26 @@ class Bundles(unittest.TestCase):
                     self.assertEqual(manifest["license"], "Apache-2.0")
                     self.assertEqual((folder / "LICENSE").read_bytes(), Path("LICENSE").read_bytes())
                     interface = manifest.get("extensions", {}).get("com.openai", {}).get("interface", {})
-                    logo = manifest.get("logo") or manifest.get("interface", interface).get("logo")
+                    if not interface:
+                        interface = manifest.get("interface", {})
+                    logo = manifest.get("logo") or interface.get("logo")
                     if package == "claude":
                         logo = ".claude-plugin/icon.png"
                     self.assertEqual((folder / logo).read_bytes(), Path("shared/logo.png").read_bytes())
+                    if package in ("chatgpt", "codex"):
+                        self.assertLessEqual(len(interface["shortDescription"]), 30)
+                        self.assertLessEqual(len(interface["displayName"]), 30)
+                        for field in ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"):
+                            self.assertTrue(interface[field].startswith("https://"))
+                        review = manifest["extensions"]["com.openai"]["review"]
+                        self.assertEqual(len(review["test_cases"]["positive"]), 5)
+                        self.assertEqual(len(review["test_cases"]["negative"]), 3)
+                        self.assertFalse(review["commerce"])
+                        self.assertIn("release_notes", manifest["extensions"]["com.openai"]["publication"])
+
+    def test_environment_switch(self):
+        from environment import load
+        stage, cfg = load()
+        self.assertIn(stage, ("staging", "production"))
+        self.assertEqual(json.loads(Path("shared/environment.json").read_text())["stage"], stage)
+        self.assertTrue(cfg["discovery_url"].startswith("https://mcp."))

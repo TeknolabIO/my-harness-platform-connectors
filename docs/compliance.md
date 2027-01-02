@@ -1,4 +1,4 @@
-# Directory compliance · v1 · 1 January 2027
+# Directory compliance · v1 · 2 January 2027
 
 Scope is the public My Harness packages and their **directory OAuth client on /setup**. Operator sessions, managed keys, the local CLI and other services are outside these grants. The connector repository uses Apache-2.0 except for the [MIT Cursor submission](../cursor-plugins/third_party/my-harness/LICENSE). The product license is unchanged.
 
@@ -21,14 +21,14 @@ Scope is the public My Harness packages and their **directory OAuth client on /s
 | Only operation-specific inputs, no history, memory or file access | [Strict dispatch][dispatch], TestDirectoryIssues rejects unrelated fields and malformed filters | Met |
 | Minimize sensitive results | [Projection tests][privacytests] exclude device codes, URLs, raw errors and issue bodies and cap issues at 25. [Direct API][api] and MCP share the field lists | Met |
 | No conversation or tool payload storage, profiling or logging | [HTTP adapter][adapter], [handler][handler], [dispatcher][dispatch] and [logging rules](review.md#data-processing-questionnaire). [TestCorrelation][logs] checks sanitized failure logging | Met |
-| Retention, sharing, deletion, disconnection and contact | [Privacy](https://staging.my-harness.ai/privacy/), [terms](https://staging.my-harness.ai/terms/), [support](mailto:hi@my-harness.ai) | Met |
-| Public setup guide, use cases and troubleshooting in English, pt-BR and Spanish | [Connector section](https://staging.my-harness.ai/developers/#connectors), [deployment test][pages] checks all three pages | Met |
+| Retention, sharing, deletion, disconnection and contact | Staging [privacy](https://staging.my-harness.ai/privacy/) covers assistant sharing. Production [privacy](https://my-harness.ai/privacy/) and [terms](https://my-harness.ai/terms/) are live and still omit connector disclosures | Release |
+| Public setup guide, use cases and troubleshooting in English, pt-BR and Spanish | Staging [connector section](https://staging.my-harness.ai/developers/#connectors) is live. Production `/developers/` returned 404 on 2 January 2027 | Release |
 | Invalid parameters and service failures | [Validation and RPC errors][dispatch], [reviewer recovery steps](review.md#tool-inventory) | Met |
 | Dedicated reviewer identity and realistic data, no interactive codes | [Account plan](review.md#private-reviewer-setup). Provision and privately verify access per platform | Prepared |
 | Consent, cancellation, expiry, revocation and client QA | [Staging scenario][e2e] calls every tool. [Walkthrough](review.md#reviewer-walkthrough). Record results on each actual host | Prepared |
 | Domain, API, brand rights and accountable publisher | [Listing fields](../connector-directories.md). Confirm organization authority and logo rights | Owner |
 | Incident handling, maintenance and change review | [Maintenance](review.md#maintenance) and hi@my-harness.ai | Met |
-| Public documentation live by publication | Publish the landing assets separately at v1. Production deployment currently skips the landing sync. Run python3 check_live.py production and change CONNECTOR_SITE_STAGE to production | Release |
+| Public documentation live by publication | Publish the landing assets separately at v1. Production `/developers/` returned 404 on 2 January 2027. After the pages are live, set `shared/environment.json` to production and run `python3 check_live.py` | Release |
 | Release availability and package parity | [Release gate](../README.md#release-gate) checks live discovery and rebuilds bundles | Release |
 
 ## Claude Directory and Claude Code

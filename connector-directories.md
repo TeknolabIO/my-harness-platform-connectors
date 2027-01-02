@@ -33,16 +33,24 @@ All listed tools read bounded data, have a human title, and have readOnlyHint an
 
 Run from the repository root with an empty output directory. The builder checks discovery against the selected environment and writes unpacked folders and ZIPs. For release only, after promotion and authorization, obtain the release discovery document and use `--site my-harness.ai` with a fresh output path. Inspect every URL before publishing.
 
+Live checks follow `shared/environment.json`. Leave the stage at `staging` until production is live, then change only that value.
+
 ```sh
-curl -fsS https://mcp.staging.my-harness.ai/.well-known/oauth-authorization-server -o /tmp/mh-discovery.json
-python3 build.py /tmp/mh-discovery.json /tmp/mh-bundles
+python3 check_live.py
+python3 release.py
 ./validate.sh
+```
+
+For a rehearsal build from the staging fixture:
+
+```sh
+python3 build.py shared/staging.json /tmp/mh-bundles
 claude plugin validate /tmp/mh-bundles/claude --profile directory --strict
 muse plugins validate /tmp/mh-bundles/muse --json
 agy plugin validate /tmp/mh-bundles/antigravity --strict --json
 ```
 
-See the [platform checklists](README.md).
+See the [paste-ready submission checklists](docs/submission.md) and [acknowledgement text](docs/acknowledgements.md).
 
 ## Local checks
 

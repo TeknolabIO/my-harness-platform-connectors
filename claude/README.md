@@ -11,7 +11,9 @@ Remove the connector in the host to disconnect. If login fails, check that the c
 is supported and retry with the intended account. Contact hi@my-harness.ai with the
 platform and error code only.
 
-[Documentation](https://my-harness.ai/developers/#connectors) · [Privacy](https://my-harness.ai/privacy/) · [Terms](https://my-harness.ai/terms/)
+[Documentation](https://my-harness.ai/developers/#connectors) · [Privacy](https://my-harness.ai/privacy/) · [Terms](https://my-harness.ai/terms/) · [Support](mailto:hi@my-harness.ai)
+
+Sample workspace for review: one synthetic node named demo-node, a service with a pending update, current-month usage, and one open issue titled "Check sample node". Use only the dedicated review account supplied privately.
 
 For setup, ask for a plan and review the steps before acting. To check your fleet,
 ask for recent agent issues. If no nodes appear, verify your workspace and read grant.

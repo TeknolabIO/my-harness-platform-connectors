@@ -68,6 +68,10 @@ def verify(stage):
 
 
 if __name__ == "__main__":
+    from environment import load
+
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=["staging", "production"], default="staging", nargs="?")
-    verify(parser.parse_args().stage)
+    parser.add_argument("stage", choices=["staging", "production"], nargs="?")
+    args = parser.parse_args()
+    stage, _ = load(args.stage)
+    verify(stage)

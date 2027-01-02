@@ -1,6 +1,6 @@
 # Claude apps and Claude Code
 
-Use the [shared listing and test account](../connector-directories.md). For staging, use `https://mcp.staging.my-harness.ai/setup`.
+Use the [shared listing and test account](../connector-directories.md) and the [paste fields](submission.md#claude-connector). For staging, use `https://mcp.staging.my-harness.ai/setup`.
 
 - [ ] Paid account with directory rights. In [Manage](https://claude.ai/directory/manage), choose Submit new → MCP connector. Enter the fixed URL, required OAuth, automatic DCR and callback `https://claude.ai/api/mcp/auth_callback`. Sync tools and check titles and permissions.
 - [ ] Enter shared fields, permanent slug, 1–5 categories, company, primary contact, account requirement and read-only use cases. Upload the icon. No embedded UI, carousel or external-link permissions requested.
