@@ -93,7 +93,7 @@ The repository is already public. Publication still needs the production MCP ser
 
 ## ChatGPT and Codex
 
-Portal: https://platform.openai.com/plugins. Upload `chatgpt.zip` built from production discovery.
+Portal: https://platform.openai.com/plugins. Upload `chatgpt.zip` from `python3 release.py --out /tmp/mh-release` after production discovery.
 
 | Field | Paste |
 |---|---|

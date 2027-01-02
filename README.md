@@ -54,9 +54,13 @@ After v1 promotion, build from live discovery and compare with the checked-in pa
 ```sh
 # Edit shared/environment.json so "stage" is "production".
 python3 check_live.py
-python3 release.py
+python3 release.py --out /tmp/mh-release
 ./validate.sh
 ```
+
+`release.py` ignores the uncommitted stage switch when it compares rebuilt
+packages with the checkout. `--out` keeps the uploadable ZIP files, including
+`chatgpt.zip`. Without `--out`, the ZIPs are discarded after the parity check.
 
 Stop on drift. Review the [shared listing and account tests](connector-directories.md)
 and the platform guides before any submission. Paste-ready portal fields are in

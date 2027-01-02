@@ -129,7 +129,17 @@ class Bundles(unittest.TestCase):
 
     def test_environment_switch(self):
         from environment import load
+        from release import SWITCH, package_drift
         stage, cfg = load()
         self.assertIn(stage, ("staging", "production"))
         self.assertEqual(json.loads(Path("shared/environment.json").read_text())["stage"], stage)
         self.assertTrue(cfg["discovery_url"].startswith("https://mcp."))
+        self.assertEqual(SWITCH, "shared/environment.json")
+        path = Path(SWITCH)
+        original = path.read_text()
+        before = package_drift()
+        try:
+            path.write_text('{\n  "stage": "production"\n}\n')
+            self.assertEqual(package_drift(), before)
+        finally:
+            path.write_text(original)

@@ -37,7 +37,7 @@ Live checks follow `shared/environment.json`. Leave the stage at `staging` until
 
 ```sh
 python3 check_live.py
-python3 release.py
+python3 release.py --out /tmp/mh-release
 ./validate.sh
 ```
 
