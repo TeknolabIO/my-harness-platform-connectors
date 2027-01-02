@@ -67,7 +67,9 @@ def build(output, site, metadata):
             # Keep the TUI dotfile out of the portable Agents Window package.
             tui = output / "grok-tui"
             native = {k: v for k, v in manifest.items() if k not in ("$schema", "extensions")}
-            native.update(logo="./logo.png")
+            # Cursor's native schema allows author.name and author.email only.
+            native["author"] = {k: v for k, v in native["author"].items() if k != "url"}
+            native.update(displayName="My Harness", logo="./logo.png")
             write(folder / ".cursor-plugin/plugin.json", native)
             write(tui / ".grok-plugin/plugin.json", native)
             write(tui / ".mcp.json", {"mcpServers": {NAME: {"type": "http", "url": server["url"]}}})
@@ -107,7 +109,10 @@ def build(output, site, metadata):
                 # Codex 0.180 alpha installs the portable manifest but ignores
                 # its MCP entry. Keep the documented fallback separate.
                 manifest.pop("$schema")
-                manifest["interface"] = manifest.pop("extensions")["com.openai"]["interface"]
+                openai = manifest.pop("extensions")["com.openai"]
+                manifest["interface"] = openai.pop("interface")
+                if openai:
+                    manifest["extensions"] = {"com.openai": openai}
                 manifest["mcpServers"] = "./.mcp.json"
                 write(plugin / ".codex-plugin/plugin.json", manifest)
                 server.pop("type")
