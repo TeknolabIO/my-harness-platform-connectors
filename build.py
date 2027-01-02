@@ -67,6 +67,8 @@ def build(output, site, metadata):
             # Keep the TUI dotfile out of the portable Agents Window package.
             tui = output / "grok-tui"
             native = {k: v for k, v in manifest.items() if k not in ("$schema", "extensions")}
+            # Cursor's native schema allows author.name and author.email only.
+            native["author"] = {k: v for k, v in native["author"].items() if k != "url"}
             native.update(displayName="My Harness", logo="./logo.png")
             write(folder / ".cursor-plugin/plugin.json", native)
             write(tui / ".grok-plugin/plugin.json", native)

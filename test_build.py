@@ -114,6 +114,8 @@ class Bundles(unittest.TestCase):
                     if package == "claude":
                         logo = ".claude-plugin/icon.png"
                     self.assertEqual((folder / logo).read_bytes(), Path("shared/logo.png").read_bytes())
+                    if path.parent.name in (".cursor-plugin", ".grok-plugin"):
+                        self.assertNotIn("url", manifest.get("author", {}))
                     if package in ("chatgpt", "codex"):
                         self.assertLessEqual(len(interface["shortDescription"]), 30)
                         self.assertLessEqual(len(interface["displayName"]), 30)
